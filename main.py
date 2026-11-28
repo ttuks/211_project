@@ -3,6 +3,7 @@ from tkinter import ttk
 from storage_data import StorageData
 from tkinter import messagebox
 from assignments import CourseAssignment
+from windowform import WidgetWindow
 
 class Main:
     def __init__(self, window):
@@ -93,7 +94,7 @@ class Main:
             self.refresh()
 
     def open_form(self, a, index):
-        # TODO: Joo Huen's part should be inserted
+        WidgetWindow(self, a, index)
         if a == None:
             test = CourseAssignment("TST101", "Test assignment", "2026-12-12", 5, "Not Started")
             self.form_saved(test, None)
