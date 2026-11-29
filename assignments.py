@@ -1,5 +1,5 @@
 from datetime import date
-
+import re
 
 assignmentstatus = ["Not Started", "In Progress", "Done"]
 
@@ -17,8 +17,8 @@ class CourseAssignment:
         if self.title.strip() == "":
             error.append("Required title entry")
         
-        if len(self.course) != 6:
-            error.append("Incorrect course code")
+        if len(self.course) != 6 or not re.match("[A-Z]{3}[0-9]{3}", self.course):
+            error.append("Invalid course code")
         
         try:
             float(self.weight)

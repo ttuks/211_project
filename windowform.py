@@ -33,7 +33,7 @@ class WidgetWindow:
         self.duedate_label.grid(row = 3, column = 0, sticky = "w")
 
         self.duedate_entry = Calendar(self.window, selectmode = "day", date_pattern="y-mm-dd")
-        self.duedate_entry.grid(row = 3, column = 1, padx = 5, pady = 2)
+        self.duedate_entry.grid(row = 3, column = 1, padx = 5, pady = 5)
 
         #weight
         weight_label = tkinter.Label(self.window, text = "Weight (%)")
