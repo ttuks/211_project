@@ -1,4 +1,4 @@
-import datetime
+from datetime import date
 
 
 assignmentstatus = ["Not Started", "In Progress", "Done"]
@@ -23,7 +23,7 @@ class CourseAssignment:
         try:
             float(self.weight)
         except ValueError:
-            error.append("Not a number")
+            error.append("Weight (%) requires an integer (0 - 100)")
         else:
             if float(self.weight) < 0 or float(self.weight) > 100:
                 error.append("Invalid weight")
@@ -32,7 +32,7 @@ class CourseAssignment:
         return error
 
     def remaining(self):
-        remainingdate = (datetime.fromisoformat(self.due) - datetime.today()).days
+        remainingdate = (date.fromisoformat(self.due) - date.today()).days
         return remainingdate
     
     def overdue(self):

@@ -61,7 +61,7 @@ class WidgetWindow:
             self.title_entry.insert(0, self.assignment.title)
             self.weight_entry.insert(0, str(self.assignment.weight))
             self.statusbox.set(self.assignment.status)
-            self.duedate_entry.set_date(date.fromisoformat(self.assignment.due))
+            self.duedate_entry.selection_set(date.fromisoformat(self.assignment.due))
             self.duedate_entry.see(date.fromisoformat(self.assignment.due))
             
             
