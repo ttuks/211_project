@@ -98,12 +98,6 @@ class Main:
 
     def open_form(self, a, index):
         WidgetWindow(self, a, index)
-        if a == None:
-            test = CourseAssignment("TST101", "Test assignment", "2026-12-12", 5, "Not Started")
-            self.form_saved(test, None)
-        else:
-            a.status = "Done"
-            self.form_saved(a, index)
 
     def form_saved(self, a, index):
         if index == None:

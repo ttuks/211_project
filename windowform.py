@@ -1,7 +1,8 @@
 import tkinter
-from tkcalendar import DateEntry
+from tkcalendar import Calendar
 from assignments import CourseAssignment, assignmentstatus
 from tkinter import ttk
+from datetime import date
 
 class WidgetWindow:
     def __init__ (self, main, assignment, position):
@@ -31,7 +32,7 @@ class WidgetWindow:
         self.duedate_label = tkinter.Label(self.window, text = "Due Date")
         self.duedate_label.grid(row = 3, column = 0, sticky = "w")
 
-        self.duedate_entry = DateEntry(self.window, date_pattern="y-mm-dd", state = "readonly")
+        self.duedate_entry = Calendar(self.window, selectmode = "day", date_pattern="y-mm-dd")
         self.duedate_entry.grid(row = 3, column = 1, padx = 5, pady = 2)
 
         #weight
@@ -53,10 +54,22 @@ class WidgetWindow:
         cancel = tkinter.Button(self.window, text = "Cancel", command = self.window.destroy)
         cancel.grid(row = 6, column = 1)
         
+        
+        if self.assignment != None:
+            self.window.title("Edit Assignment")
+            self.coursecode_entry.insert(0, self.assignment.course)
+            self.title_entry.insert(0, self.assignment.title)
+            self.weight_entry.insert(0, str(self.assignment.weight))
+            self.statusbox.set(self.assignment.status)
+            self.duedate_entry.set_date(date.fromisoformat(self.assignment.due))
+            self.duedate_entry.see(date.fromisoformat(self.assignment.due))
+            
+            
+        
     def save(self):
         coursecode = self.coursecode_entry.get().upper()
         title = self.title_entry.get()  
-        duedate = self.duedate_entry.get_date().isoformat()
+        duedate = self.duedate_entry.selection_get().isoformat()
         weight = self.weight_entry.get()
         status = self.statusbox.get()
        

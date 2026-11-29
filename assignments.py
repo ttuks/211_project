@@ -1,4 +1,4 @@
-from datetime import date
+import datetime
 
 
 assignmentstatus = ["Not Started", "In Progress", "Done"]
@@ -32,7 +32,7 @@ class CourseAssignment:
         return error
 
     def remaining(self):
-        remainingdate = (date.fromisoformat(self.due) - date.today()).days
+        remainingdate = (datetime.fromisoformat(self.due) - datetime.today()).days
         return remainingdate
     
     def overdue(self):
