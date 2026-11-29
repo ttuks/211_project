@@ -76,12 +76,15 @@ class Main:
             messagebox.showinfo("No assignment clicked", "Click an assignment first.")
             return None
         return int(picked[0])
+
     def add(self):
         self.open_form(None, None)
+
     def edit(self):
         i = self.get_selected()
         if i != None:
             self.open_form(self.assignments[i], i)
+
     def delete(self):
         i = self.get_selected()
         if i == None:
@@ -110,10 +113,22 @@ class Main:
         self.storage.save(self.assignments)
         self.refresh()
 
+    def make_menu(self):
+        top = tk.Menu(self.window)
+        self.window.config(menu = top)
+        file_menu = tk.Menu(top, tearoff = 0)
+        file_menu.add_command(label = "Quit", command = self.quit_app)
+        top.add_cascade(label = "File", menu = file_menu)
+        edit_menu = tk.Menu(top, tearoff = 0)
+        edit_menu.add_command(label = "Add", command = self.add)
+        edit_menu.add_command(label = "Edit", command = self.edit)
+        edit_menu.add_command(label = "Delete", command = self.delete)
+        top.add_cascade(label = "Edit", menu = edit_menu)
 
-
-
-
+    def quit_app(self):
+        answer = messagebox.askokcancel("Quit", "Are you sure?")
+        if answer:
+            self.window.destroy()
 
 if __name__ == "__main__":
     window = tk.Tk()
