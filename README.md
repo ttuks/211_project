@@ -6,3 +6,4 @@ tkcalendar - Import tkcalendar was approved by TA, Kathy Dang
     * originally tkcalendar was used, but visual bug on MacOS was apparent, switched to regular Calendar method
 
 import re - course material used, validating input
+Used professors demo codes as a reference
