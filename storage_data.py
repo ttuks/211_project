@@ -1,3 +1,5 @@
+# this file saves and loads the assignments with shelve
+
 import shelve
 from assignments import CourseAssignment
 

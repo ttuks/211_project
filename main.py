@@ -1,9 +1,11 @@
+# this file shows the list of assignments, add, edit, delete, menus
+
 import tkinter as tk
 from tkinter import ttk
 from storage_data import StorageData
 from tkinter import messagebox
-from assignments import CourseAssignment
 from windowform import WidgetWindow
+
 
 class Main:
     def __init__(self, window):
@@ -12,7 +14,7 @@ class Main:
         self.window.geometry("1280x800")
 
         #tools frame
-        tools = tk.Frame(window)
+        tools = tk.Frame(self.window)
         tools.pack(side = "top", fill = "x")
 
         # tools buttons
@@ -30,7 +32,7 @@ class Main:
         list_frame = tk.Frame(self.window)
         list_frame.pack(fill = "both", expand = True, padx = 3, pady = 3)
         self.tree = ttk.Treeview(list_frame, columns = ["title", "due", "weight", "status"], selectmode = "browse")
-        self.tree.heading("#0", text = "Course Title")
+        self.tree.heading("#0", text = "Course")
         self.tree.heading("title", text = "Title")
         self.tree.heading("due", text = "Due date")
         self.tree.heading("weight", text = "Weight %")
@@ -45,8 +47,8 @@ class Main:
         scrollbar = ttk.Scrollbar(list_frame, orient = tk.VERTICAL, command = self.tree.yview)
         self.tree.configure(yscrollcommand = scrollbar.set)
         scrollbar.grid(row = 0, column = 1, sticky = "nsw")
-        list_frame. rowconfigure(0, weight = 1)
-        list_frame. columnconfigure(0, weight = 1)
+        list_frame.rowconfigure(0, weight = 1)
+        list_frame.columnconfigure(0, weight = 1)
 
         #left and right side of the bottom frame
         self.show_done = tk.BooleanVar()
@@ -56,6 +58,7 @@ class Main:
         show.pack(side = "right", padx = 3, pady = 3)
         self.status_label = tk.Label(bottom_frame, text = "")
         self.status_label.pack(side = "left", padx = 3, pady = 3)
+        self.make_menu()
         self.refresh()
 
     def refresh(self):
@@ -123,6 +126,7 @@ class Main:
         answer = messagebox.askokcancel("Quit", "Are you sure?")
         if answer:
             self.window.destroy()
+
 
 if __name__ == "__main__":
     window = tk.Tk()
