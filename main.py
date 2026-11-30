@@ -1,3 +1,5 @@
+# this file shows the list of assignments, add, edit, delete, menus
+
 import tkinter as tk
 from tkinter import ttk
 from storage_data import StorageData
