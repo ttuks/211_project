@@ -31,14 +31,16 @@ class Main:
         #list frame
         list_frame = tk.Frame(self.window)
         list_frame.pack(fill = "both", expand = True, padx = 3, pady = 3)
-        self.tree = ttk.Treeview(list_frame, columns = ["title", "due", "weight", "status"], selectmode = "browse")
+        self.tree = ttk.Treeview(list_frame, columns = ["title", "due", "daysleft", "weight", "status"], selectmode = "browse")
         self.tree.heading("#0", text = "Course")
         self.tree.heading("title", text = "Title")
         self.tree.heading("due", text = "Due date")
+        self.tree.heading("daysleft", text = "Days left")
         self.tree.heading("weight", text = "Weight %")
         self.tree.heading("status", text = "Status")
         self.tree.column("#0", width=120)
         self.tree.column("title", width = 500)
+        self.tree.column("daysleft", width = 100, anchor = "center")
         self.tree.column("due", width = 180)
         self.tree.column("weight", width = 120, anchor = "center")
         self.tree.column("status", width = 180)
@@ -69,7 +71,7 @@ class Main:
         for i, a in enumerate(self.assignments):
             if a.status == "Done" and self.show_done.get() == False:
                 continue
-            self.tree.insert("", "end",iid=str(i), text=a.course, values=(a.title, a.due, a.weight, a.status))
+            self.tree.insert("", "end",iid=str(i), text=a.course, values=(a.title, a.due, a.daysleft(), a.weight, a.status))
             count = count + 1
         self.status_label.config(text = "Showing " +str(count) + " of " + str(len(self.assignments)) + " Assignments")
 

@@ -41,3 +41,14 @@ class CourseAssignment:
         else:
             return False
     
+    def daysleft(self):
+        if self.status == "Done":
+            return "Completed"
+        elif self.overdue():
+            return "Overdue"
+        elif self.remaining() == 0:
+            return "Today"
+        elif self.remaining() == 1:
+            return "1 day"
+        else:
+            return f"{self.remaining()}" + " days"
