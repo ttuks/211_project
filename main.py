@@ -59,6 +59,7 @@ class Main:
         self.status_label = tk.Label(bottom_frame, text = "")
         self.status_label.pack(side = "left", padx = 3, pady = 3)
         self.make_menu()
+        self.window.protocol("WM_DELETE_WINDOW", self.quit_app)
         self.refresh()
 
     def refresh(self):
