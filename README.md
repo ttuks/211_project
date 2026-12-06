@@ -1,4 +1,4 @@
-This project makes use of tkinter functions to allow users to track their own assignments/tests by manually inputting its weight, and its due date.
+This project makes use of tkinter functions to allow users to track their own assignments/tests by manually inputting its weight, and its due date. You can add, edit and delete assignments. Everything is saved automatically, so its still there next time you open the app. Before running on the main.py, tkcalendar needs to be installed!
 
 REQUIRED!!
 
